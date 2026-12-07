@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b2b">
+  <meta name="description" content="Get a clean you can feel good about at Cypress Car Wash in Visalia, CA. Explore full-service washes, detailing, and unlimited wash packages.">
+  <title>Cypress Car Wash | A better kind of clean in Visalia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #071b2b;
+      --navy-soft: #102b40;
+      --blue: #0876f9;
+      --blue-dark: #075ed0;
+      --cyan: #66d9ff;
+      --ink: #122335;
+      --muted: #627386;
+      --paper: #f5f8fc;
+      --white: #fff;
+      --line: #e4ebf2;
+      --radius: 22px;
+      --shadow: 0 20px 55px rgba(13, 39, 61, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 22px; height: 2px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; }
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: .9rem;
+      font-weight: 700;
+      transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .button:hover { background: var(--blue-dark); box-shadow: 0 10px 24px rgba(8, 118, 249, .24); transform: translateY(-2px); }
+    .button--light { background: var(--white); color: var(--navy); }
+    .button--light:hover { background: #eaf3ff; color: var(--navy); }
+    .button svg { width: 17px; height: 17px; }
+
+    .topbar { background: var(--navy); color: #d7e4f0; font-size: .78rem; }
+    .topbar__inner { display: flex; min-height: 38px; align-items: center; justify-content: space-between; gap: 16px; }
+    .topbar__welcome { color: #b7c8d8; }
+    .topbar__contact { display: flex; align-items: center; gap: 22px; }
+    .topbar a:hover { color: var(--cyan); }
+    .topbar svg { width: 13px; height: 13px; margin-right: 6px; vertical-align: -2px; }
+
+    .header { position: sticky; z-index: 20; top: 0; background: rgba(255,255,255,.96); border-bottom: 1px solid rgba(228,235,242,.85); backdrop-filter: blur(14px); }
+    .header__inner { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand__mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: var(--blue); color: var(--white); }
+    .brand__mark svg { width: 28px; height: 28px; }
+    .brand__name { display: block; color: var(--navy); font-family: "Manrope", sans-serif; font-size: 1rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+    .brand__tag { display: block; margin-top: 4px; color: var(--muted); font-size: .64rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: 30px; }
+    .nav a { color: #526477; font-size: .84rem; font-weight: 600; transition: color .2s ease; }
+    .nav a:hover, .nav a[aria-current="page"] { color: var(--blue); }
+    .header__cta { min-height: 44px; padding-inline: 18px; font-size: .82rem; }
+    .menu-toggle { display: none; width: 44px; height: 44px; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--navy); cursor: pointer; }
+    .menu-toggle svg { width: 21px; height: 21px; }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 610px;
+      align-items: center;
+      overflow: hidden;
+      background: var(--navy) url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=85") center 56% / cover no-repeat;
+      color: var(--white);
+    }
+    .hero::before { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,20,33,.93) 0%, rgba(5,20,33,.77) 43%, rgba(5,20,33,.20) 100%), linear-gradient(0deg, rgba(5,20,33,.24), transparent 40%); content: ""; }
+    .hero__content { position: relative; z-index: 1; width: min(630px, 100%); padding-block: 84px 118px; }
+    .hero .eyebrow { color: var(--cyan); }
+    .hero h1 { max-width: 650px; margin: 22px 0 20px; font-size: clamp(2.8rem, 6vw, 5.2rem); font-weight: 800; letter-spacing: -.075em; line-height: .99; }
+    .hero h1 span { color: var(--cyan); }
+    .hero__copy { max-width: 510px; margin-bottom: 30px; color: #d0dbe6; font-size: 1.06rem; line-height: 1.75; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero__water { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; height: 94px; overflow: hidden; pointer-events: none; }
+    .hero__wave { position: absolute; bottom: -1px; left: 0; width: 200%; height: 100%; animation: wave-drift 16s linear infinite; }
+    .hero__wave--back { height: 78%; opacity: .38; animation-duration: 22s; animation-direction: reverse; }
+    @keyframes wave-drift { to { transform: translateX(-50%); } }
+    .cursor-water { position: fixed; z-index: 1000; top: 0; left: 0; width: 15px; height: 15px; border: 1px solid rgba(255,255,255,.75); border-radius: 50% 50% 50% 0; background: rgba(102,217,255,.72); box-shadow: 0 0 15px rgba(102,217,255,.45); opacity: 0; pointer-events: none; transform: translate3d(-50%,-50%,0) rotate(-45deg); transition: opacity .16s ease; }
+    .cursor-water.is-visible { opacity: 1; }
+    .cursor-splash { position: fixed; z-index: 999; width: 7px; height: 7px; border-radius: 50%; background: rgba(102,217,255,.85); box-shadow: 0 0 10px rgba(102,217,255,.6); pointer-events: none; transform: translate(-50%,-50%); animation: splash-fade .65s ease-out forwards; }
+    @keyframes splash-fade { to { opacity: 0; transform: translate(-50%,-50%) scale(2.8); } }
+    .hero__trust { display: flex; flex-wrap: wrap; gap: 23px; margin-top: 35px; color: #d0dbe6; font-size: .78rem; font-weight: 600; }
+    .hero__trust span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero__trust svg { width: 16px; height: 16px; color: var(--cyan); }
+    .hero__price { position: absolute; z-index: 2; right: max(24px, calc((100vw - 1160px) / 2)); bottom: 76px; display: flex; width: 190px; height: 190px; flex-direction: column; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.32); border-radius: 50%; background: rgba(8,118,249,.93); box-shadow: 0 15px 48px rgba(3,14,25,.3); text-align: center; transform: rotate(7deg); }
+    .hero__price small { font-size: .71rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .hero__price strong { margin: 3px 0; font-family: "Manrope", sans-serif; font-size: 2.8rem; letter-spacing: -.08em; }
+    .hero__price span { font-size: .72rem; }
+
+    .quick-facts { position: relative; z-index: 2; margin-top: -52px; }
+    .quick-facts__grid { display: grid; grid-template-columns: repeat(4, 1fr); overflow: hidden; border-radius: 14px; background: var(--white); box-shadow: var(--shadow); }
+    .fact { display: flex; min-height: 104px; align-items: center; gap: 15px; padding: 20px 24px; }
+    .fact + .fact { border-left: 1px solid var(--line); }
+    .fact__icon { display: grid; width: 46px; height: 46px; flex: 0 0 46px; place-items: center; border-radius: 13px; background: #edf5ff; color: var(--blue); }
+    .fact__icon svg { width: 22px; height: 22px; }
+    .fact strong { display: block; margin-bottom: 4px; color: var(--navy); font-family: "Manrope", sans-serif; font-size: .91rem; }
+    .fact span { display: block; color: var(--muted); font-size: .73rem; line-height: 1.4; }
+
+    .section { padding-block: 112px; }
+    .section--soft { background: var(--paper); }
+    .section__heading { max-width: 630px; margin-bottom: 42px; }
+    .section__heading h2 { margin: 15px 0 12px; color: var(--navy); font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 800; letter-spacing: -.065em; line-height: 1.08; }
+    .section__heading p { margin-bottom: 0; color: var(--muted); font-size: .98rem; line-height: 1.75; }
+    .story { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; }
+    .story__image { position: relative; min-height: 440px; }
+    .story__image img { width: 100%; height: 440px; border-radius: var(--radius); object-fit: cover; }
+    .story__badge { position: absolute; right: -24px; bottom: 26px; width: 164px; padding: 20px; border: 5px solid white; border-radius: 16px; background: var(--blue); color: white; box-shadow: var(--shadow); }
+    .story__badge strong { display: block; font-family: "Manrope", sans-serif; font-size: 1.75rem; letter-spacing: -.06em; }
+    .story__badge span { font-size: .77rem; line-height: 1.4; }
+    .story__copy h2 { margin: 15px 0 18px; color: var(--navy); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.065em; line-height: 1.08; }
+    .story__copy p { color: var(--muted); font-size: .94rem; line-height: 1.8; }
+    .check-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin: 25px 0 29px; padding: 0; list-style: none; }
+    .check-list li { display: flex; align-items: center; gap: 9px; color: var(--navy-soft); font-size: .84rem; font-weight: 600; }
+    .check-list svg { width: 17px; height: 17px; flex: 0 0 17px; color: var(--blue); }
+
+    .services__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; }
+    .services__heading .section__heading { margin-bottom: 42px; }
+    .services__heading > .button { flex: 0 0 auto; margin-top: 27px; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service-card { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: white; transition: box-shadow .2s ease, transform .2s ease; }
+    .service-card:hover { box-shadow: var(--shadow); transform: translateY(-5px); }
+    .service-card__image { position: relative; height: 190px; overflow: hidden; background: #dce8f1; }
+    .service-card__image img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .service-card:hover img { transform: scale(1.05); }
+    .service-card__number { position: absolute; top: 15px; left: 15px; display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(255,255,255,.52); border-radius: 10px; background: rgba(7,27,43,.74); color: white; font-size: .72rem; font-weight: 700; }
+    .service-card__body { padding: 23px 23px 25px; }
+    .service-card h3 { margin: 0 0 9px; color: var(--navy); font-size: 1.13rem; font-weight: 800; letter-spacing: -.035em; }
+    .service-card p { min-height: 48px; margin-bottom: 17px; color: var(--muted); font-size: .84rem; line-height: 1.65; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-size: .8rem; font-weight: 700; }
+    .text-link svg { width: 15px; height: 15px; transition: transform .2s ease; }
+    .text-link:hover svg { transform: translateX(4px); }
+
+    .membership { position: relative; overflow: hidden; padding-block: 91px; background: var(--navy); color: white; }
+    .membership::after { position: absolute; top: -240px; right: -160px; width: 620px; height: 620px; border: 1px solid rgba(102,217,255,.17); border-radius: 50%; box-shadow: 0 0 0 65px rgba(102,217,255,.035), 0 0 0 130px rgba(102,217,255,.025); content: ""; }
+    .membership__inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 50px; }
+    .membership .eyebrow { color: var(--cyan); }
+    .membership h2 { max-width: 680px; margin: 16px 0 12px; font-size: clamp(2.1rem, 4vw, 3.35rem); letter-spacing: -.065em; line-height: 1.08; }
+    .membership p { max-width: 610px; margin-bottom: 0; color: #c1d0dd; font-size: .96rem; line-height: 1.75; }
+    .membership__offer { width: 235px; padding: 27px; border: 1px solid rgba(255,255,255,.19); border-radius: 16px; background: rgba(255,255,255,.07); }
+    .membership__offer span { color: #c1d0dd; font-size: .76rem; font-weight: 600; }
+    .membership__offer strong { display: block; margin: 5px 0 15px; font-family: "Manrope", sans-serif; font-size: 2.8rem; letter-spacing: -.08em; }
+    .membership__offer strong small { font-size: .85rem; font-weight: 600; letter-spacing: 0; }
+    .membership__offer .button { width: 100%; min-height: 46px; font-size: .82rem; }
+    .membership__fine { margin-top: 10px; color: #98adc0; font-size: .67rem; text-align: center; }
+
+    .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .extra { display: flex; align-items: flex-start; gap: 17px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .extra__icon { display: grid; width: 46px; height: 46px; flex: 0 0 46px; place-items: center; border-radius: 13px; background: #edf5ff; color: var(--blue); }
+    .extra__icon svg { width: 22px; height: 22px; }
+    .extra h3 { margin: 2px 0 7px; color: var(--navy); font-size: .96rem; font-weight: 800; }
+    .extra p { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.65; }
+
+    .visit { padding-block: 96px; background: var(--paper); }
+    .visit__inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+    .visit__copy h2 { margin: 15px 0 13px; color: var(--navy); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.065em; line-height: 1.08; }
+    .visit__copy > p { color: var(--muted); font-size: .94rem; line-height: 1.75; }
+    .visit__details { display: grid; gap: 17px; margin: 27px 0; }
+    .visit__detail { display: flex; align-items: flex-start; gap: 13px; }
+    .visit__detail-icon { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 11px; background: white; color: var(--blue); box-shadow: 0 3px 12px rgba(13,39,61,.05); }
+    .visit__detail-icon svg { width: 18px; height: 18px; }
+    .visit__detail strong { display: block; margin: 1px 0 4px; color: var(--navy); font-size: .8rem; }
+    .visit__detail span, .visit__detail a { color: var(--muted); font-size: .82rem; line-height: 1.55; }
+    .visit__detail a:hover { color: var(--blue); }
+    .map-card { position: relative; min-height: 360px; overflow: hidden; border-radius: var(--radius); background: #d7e8f4; box-shadow: var(--shadow); }
+    .map-card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.72); }
+    .map-card__label { position: absolute; right: 16px; bottom: 16px; left: 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.7); border-radius: 12px; background: rgba(255,255,255,.94); box-shadow: 0 8px 25px rgba(13,39,61,.12); }
+    .map-card__label strong { display: block; color: var(--navy); font-family: "Manrope", sans-serif; font-size: .85rem; }
+    .map-card__label span { color: var(--muted); font-size: .72rem; }
+    .map-card__label .text-link { flex: 0 0 auto; }
+
+    .footer { padding: 58px 0 24px; background: #061521; color: #c1d0dd; }
+    .footer__main { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 50px; padding-bottom: 42px; }
+    .footer .brand__name { color: white; }
+    .footer .brand__tag { color: #9fb2c4; }
+    .footer__about p { max-width: 320px; margin: 17px 0 0; color: #9fb2c4; font-size: .82rem; line-height: 1.7; }
+    .footer h3 { margin: 0 0 17px; color: white; font-size: .84rem; font-weight: 700; }
+    .footer__links { display: grid; gap: 11px; }
+    .footer__links a { color: #9fb2c4; font-size: .8rem; }
+    .footer__links a:hover { color: var(--cyan); }
+    .footer__bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); color: #8196a9; font-size: .73rem; }
+    .footer__bottom a:hover { color: white; }
+
+    @media (max-width: 960px) {
+      .nav { gap: 18px; }
+      .header__cta { display: none; }
+      .fact { padding-inline: 15px; }
+      .story { gap: 50px; }
+      .hero__price { right: 35px; width: 158px; height: 158px; }
+      .hero__price strong { font-size: 2.3rem; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 36px, 560px); }
+      .topbar__inner { justify-content: center; }
+      .topbar__welcome { display: none; }
+      .topbar__contact { justify-content: space-between; width: 100%; }
+      .header__inner { min-height: 70px; }
+      .menu-toggle { display: grid; }
+      .nav { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 17px; border-bottom: 1px solid var(--line); background: white; box-shadow: 0 18px 28px rgba(13,39,61,.08); }
+      .nav.is-open { display: flex; flex-direction: column; }
+      .nav a { padding: 13px 8px; border-bottom: 1px solid #eef2f6; }
+      .nav a:last-child { border-bottom: 0; }
+      .hero { min-height: 660px; background-position: 59% center; }
+      .hero::before { background: linear-gradient(90deg, rgba(5,20,33,.94), rgba(5,20,33,.65)), linear-gradient(0deg, rgba(5,20,33,.35), transparent); }
+      .hero__content { padding-block: 74px 172px; }
+      .hero h1 { font-size: clamp(2.8rem, 12vw, 4.5rem); }
+      .hero__copy { font-size: .96rem; }
+      .hero__price { right: 27px; bottom: 22px; width: 132px; height: 132px; }
+      .hero__price strong { font-size: 2rem; }
+      .hero__price small { font-size: .61rem; }
+      .hero__price span { font-size: .65rem; }
+      .quick-facts { margin-top: -20px; }
+      .quick-facts__grid { grid-template-columns: 1fr 1fr; }
+      .fact { min-height: 90px; padding: 14px; }
+      .fact:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+      .fact:nth-child(4) { border-top: 1px solid var(--line); }
+      .fact__icon { width: 39px; height: 39px; flex-basis: 39px; }
+      .fact strong { font-size: .8rem; }
+      .fact span { font-size: .68rem; }
+      .section { padding-block: 77px; }
+      .story, .visit__inner { grid-template-columns: 1fr; gap: 42px; }
+      .story__image { min-height: 330px; }
+      .story__image img { height: 330px; }
+      .story__badge { right: -8px; width: 140px; padding: 16px; }
+      .check-list { grid-template-columns: 1fr 1fr; }
+      .services__heading { display: block; }
+      .services__heading .section__heading { margin-bottom: 28px; }
+      .services__heading > .button { margin: 0 0 28px; }
+      .service-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .service-card__image { height: 155px; }
+      .service-card__body { padding: 18px; }
+      .service-card p { min-height: 65px; font-size: .78rem; }
+      .membership { padding-block: 72px; }
+      .membership__inner { grid-template-columns: 1fr; gap: 30px; }
+      .membership__offer { width: min(100%, 300px); }
+      .extras { grid-template-columns: 1fr; }
+      .visit { padding-block: 76px; }
+      .map-card { min-height: 330px; }
+      .footer__main { grid-template-columns: 1fr 1fr; gap: 35px 24px; }
+      .footer__about { grid-column: 1 / -1; }
+    }
+    @media (max-width: 420px) {
+      .container { width: calc(100% - 30px); }
+      .topbar__contact { gap: 12px; font-size: .7rem; }
+      .hero { min-height: 680px; }
+      .hero__trust { gap: 11px 16px; }
+      .quick-facts__grid { grid-template-columns: 1fr; }
+      .fact + .fact, .fact:nth-child(3), .fact:nth-child(4) { border-top: 1px solid var(--line); border-left: 0; }
+      .fact { min-height: 75px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card__image { height: 190px; }
+      .service-card p { min-height: auto; }
+      .check-list { grid-template-columns: 1fr; }
+      .map-card__label { align-items: flex-start; flex-direction: column; }
+      .footer__main { grid-template-columns: 1fr 1fr; }
+      .footer__bottom { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .cursor-water, .cursor-splash { display: none !important; }
+    }
+    @media (pointer: coarse) { .cursor-water, .cursor-splash { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span class="topbar__welcome">Visalia's neighborhood car wash, here for your everyday shine.</span>
+      <div class="topbar__contact">
+        <a href="tel:+15597342210"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3.2a2 2 0 0 1-.6 1.7L7.1 10.5a16 16 0 0 0 6 6l1.9-1.9a2 2 0 0 1 1.7-.6l3.2.5a2 2 0 0 1 2.1 2.4Z"/></svg>559-734-2210</a>
+        <a href="https://maps.google.com/?q=5345+W+Cypress+Ave,+Visalia,+CA+93277-8338" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Find us in Visalia</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#home" aria-label="Cypress Car Wash home">
+        <span class="brand__mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 19.5h22l-2.2-6.7a2 2 0 0 0-1.9-1.4H9.1a2 2 0 0 0-1.9 1.4L5 19.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4.5 19.5v5h3v-2h17v2h3v-5M9 19.5v-2h14v2M10.5 14.5h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 6.5 8.5 9M16 5v3M22 6.5 23.5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span><span class="brand__name">Cypress Car Wash</span><span class="brand__tag">Visalia, California</span></span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Main navigation">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#about">About us</a>
+        <a href="#services">Services</a>
+        <a href="#unlimited">Unlimited wash</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button header__cta" href="tel:+15597342210">Call to plan your visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-nav" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero__content">
+          <span class="eyebrow">Good people. A great clean.</span>
+          <h1>Love the way<br>your car <span>shines.</span></h1>
+          <p class="hero__copy">From a quick exterior refresh to a full-service clean, get dependable care that fits your day. Your neighborhood wash is right here in Visalia.</p>
+          <div class="hero__actions">
+            <a class="button" href="#services">Explore our services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="button button--light" href="https://maps.google.com/?q=5345+W+Cypress+Ave,+Visalia,+CA+93277-8338" target="_blank" rel="noopener noreferrer">Get directions</a>
+          </div>
+          <div class="hero__trust">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Friendly, attentive service</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Quality products &amp; a careful finish</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__price" aria-label="Unlimited packages start at 19 dollars">
+        <small>Unlimited packages</small><strong>$19</strong><span>and up · ask us for details</span>
+      </div>
+      <div class="hero__water" aria-hidden="true">
+        <svg class="hero__wave hero__wave--back" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="rgba(102,217,255,.26)" d="M0 66C90 16 270 16 360 66S630 116 720 66 990 16 1080 66s270 50 360 0v54H0Z"/></svg>
+        <svg class="hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="rgba(102,217,255,.4)" d="M0 78C90 28 270 28 360 78s270 50 360 0 270-50 360 0 270 50 360 0v42H0Z"/></svg>
+      </div>
+    </section>
+
+    <section class="quick-facts" aria-label="What we offer">
+      <div class="container quick-facts__grid">
+        <div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16h18l-2-6H5l-2 6ZM5 16v3h3v-2h8v2h3v-3M8 10l2-4h4l2 4M7 13h.01M17 13h.01"/></svg></span><span><strong>Full-service wash</strong><span>A little extra care, inside and out</span></span></div>
+        <div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 14 9l6 1-4.5 4 1 6-4.5-3-4.5 3 1-6L4 10l6-1 2-6Z"/></svg></span><span><strong>Detailing services</strong><span>Give your ride a little more love</span></span></div>
+        <div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M6 3v6m12-6v6M5 12h14v8H5zM8 16h.01M12 16h.01M16 16h.01"/></svg></span><span><strong>Here all week</strong><span>Stop by any day of the week</span></span></div>
+        <div class="fact"><span class="fact__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><span><strong>Care you can trust</strong><span>Serving Visalia for 10+ years</span></span></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container story">
+        <div class="story__image">
+          <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1100&q=85" alt="Car getting a careful wash and shine" loading="lazy">
+          <div class="story__badge"><strong>10+ years</strong><span>proud to be part of the Visalia community</span></div>
+        </div>
+        <div class="story__copy">
+          <span class="eyebrow">A local wash with a little extra care</span>
+          <h2>Clean cars. Friendly faces. Every day.</h2>
+          <p>Cypress Car Wash has proudly served Visalia for more than 10 years. From the beginning, we’ve believed a great wash should be thorough, convenient, and delivered with a smile.</p>
+          <p>We keep improving the experience with quality products, microfiber towels, advanced Blue Coral solutions, and a reverse osmosis rinse system for a beautiful finish.</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 4 4L19 6"/></svg>Helpful, friendly team</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 4 4L19 6"/></svg>Quality wash products</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 4 4L19 6"/></svg>Options for your schedule</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 4 4L19 6"/></svg>Local, dependable service</li>
+          </ul>
+          <a class="text-link" href="#contact">Come say hello <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="services">
+      <div class="container">
+        <div class="services__heading">
+          <div class="section__heading">
+            <span class="eyebrow">Find your kind of clean</span>
+            <h2>Pick a wash. We'll handle the shine.</h2>
+            <p>Whether you're squeezing in a quick refresh or treating your car to a top-to-bottom clean, there's a service to match.</p>
+          </div>
+          <a class="button" href="tel:+15597342210">Ask about services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-card__image"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80" alt="Exterior wash with water and suds" loading="lazy"><span class="service-card__number">01</span></div>
+            <div class="service-card__body"><h3>Exterior washes</h3><p>Wash away the road dust and bring back that fresh, clean-car feeling.</p><a class="text-link" href="tel:+15597342210">Explore wash options <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </article>
+          <article class="service-card">
+            <div class="service-card__image"><img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=80" alt="Clean, polished vehicle after detailing" loading="lazy"><span class="service-card__number">02</span></div>
+            <div class="service-card__body"><h3>Full-service wash</h3><p>Enjoy a clean inside and out with the personal touch of our friendly team.</p><a class="text-link" href="tel:+15597342210">Find your full service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </article>
+          <article class="service-card">
+            <div class="service-card__image"><img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80" alt="Blue sedan parked outdoors" loading="lazy"><span class="service-card__number">03</span></div>
+            <div class="service-card__body"><h3>Interior &amp; detailing</h3><p>From carpet shampoo to seat cleaning, show your interior some love.</p><a class="text-link" href="tel:+15597342210">Ask about detailing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="membership" id="unlimited">
+      <div class="container membership__inner">
+        <div>
+          <span class="eyebrow">A clean car, on repeat</span>
+          <h2>Your everyday shine could be closer than you think.</h2>
+          <p>Love a consistently clean ride? Ask our team about unlimited wash packages starting at $19. We'll help you find the right option and share current package details when you visit.</p>
+        </div>
+        <div class="membership__offer">
+          <span>Unlimited packages start at</span>
+          <strong>$19<small>+</small></strong>
+          <a class="button button--light" href="tel:+15597342210">Call for details</a>
+          <div class="membership__fine">Package options and terms may vary.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__heading">
+          <span class="eyebrow">The finishing touches</span>
+          <h2>Little details. Big difference.</h2>
+          <p>Want to go beyond the wash? Ask us about available add-ons to give your car a little extra attention.</p>
+        </div>
+        <div class="extras">
+          <article class="extra"><span class="extra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v2M5.6 5.6 7 7M3 12h2m14 0h2m-3.6-6.4L16 7M8 14l4-8 4 8M9 14a3 3 0 0 0 6 0M5 20h14"/></svg></span><div><h3>Fast hand wax</h3><p>Add a glossy finish and a little extra protection to your vehicle's exterior.</p></div></article>
+          <article class="extra"><span class="extra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><div><h3>Carpet shampoo</h3><p>Refresh your carpets and help bring back that clean, comfortable cabin.</p></div></article>
+          <article class="extra"><span class="extra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM8 5v14m8-14v14M7 9h.01M17 9h.01"/></svg></span><div><h3>Express seat cleaning</h3><p>Give your seats a quick refresh as part of your interior clean.</p></div></article>
+          <article class="extra"><span class="extra__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.3 5.1L20 10l-4.2 3.8 1.1 5.7L12 16.6l-4.9 2.9 1.1-5.7L4 10l5.7-1.9L12 3Z"/></svg></span><div><h3>Shine &amp; protect</h3><p>Ask us which wash options add an extra pop of shine to your finish.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="contact">
+      <div class="container visit__inner">
+        <div class="visit__copy">
+          <span class="eyebrow">Your next clean is nearby</span>
+          <h2>Come by Cypress Car Wash.</h2>
+          <p>We're ready to help you find the right wash. Stop by, give us a call, or get directions to our Visalia location.</p>
+          <div class="visit__details">
+            <div class="visit__detail"><span class="visit__detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><strong>Visit us</strong><span>5345 W Cypress Ave<br>Visalia, CA 93277-8338</span></div></div>
+            <div class="visit__detail"><span class="visit__detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3.2a2 2 0 0 1-.6 1.7L7.1 10.5a16 16 0 0 0 6 6l1.9-1.9a2 2 0 0 1 1.7-.6l3.2.5a2 2 0 0 1 2.1 2.4Z"/></svg></span><div><strong>Call us</strong><a href="tel:+15597342210">559-734-2210</a></div></div>
+            <div class="visit__detail"><span class="visit__detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><div><strong>Email us</strong><a href="mailto:cypresscarwash5345@yahoo.com">cypresscarwash5345@yahoo.com</a></div></div>
+          </div>
+          <a class="button" href="https://maps.google.com/?q=5345+W+Cypress+Ave,+Visalia,+CA+93277-8338" target="_blank" rel="noopener noreferrer">Get directions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="map-card">
+          <iframe title="Map showing Cypress Car Wash in Visalia, California" src="https://maps.google.com/maps?q=5345%20W%20Cypress%20Ave%2C%20Visalia%2C%20CA%2093277-8338&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map-card__label"><span><strong>Cypress Car Wash</strong><span>5345 W Cypress Ave, Visalia</span></span><a class="text-link" href="https://maps.google.com/?q=5345+W+Cypress+Ave,+Visalia,+CA+93277-8338" target="_blank" rel="noopener noreferrer">Open map <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__main">
+        <div class="footer__about">
+          <a class="brand" href="#home">
+            <span class="brand__mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 19.5h22l-2.2-6.7a2 2 0 0 0-1.9-1.4H9.1a2 2 0 0 0-1.9 1.4L5 19.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4.5 19.5v5h3v-2h17v2h3v-5M9 19.5v-2h14v2M10.5 14.5h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 6.5 8.5 9M16 5v3M22 6.5 23.5 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span><span class="brand__name">Cypress Car Wash</span><span class="brand__tag">Visalia, California</span></span>
+          </a>
+          <p>Good people, quality products, and a clean you'll love. Proudly serving Visalia and the surrounding community.</p>
+        </div>
+        <div><h3>Explore</h3><div class="footer__links"><a href="#about">About us</a><a href="#services">Wash services</a><a href="#unlimited">Unlimited packages</a><a href="#contact">Contact &amp; directions</a></div></div>
+        <div><h3>Get in touch</h3><div class="footer__links"><a href="tel:+15597342210">559-734-2210</a><a href="mailto:cypresscarwash5345@yahoo.com">cypresscarwash5345@yahoo.com</a><a href="https://maps.google.com/?q=5345+W+Cypress+Ave,+Visalia,+CA+93277-8338" target="_blank" rel="noopener noreferrer">5345 W Cypress Ave, Visalia</a></div></div>
+      </div>
+      <div class="footer__bottom"><span>© <span id="year">2026</span> Cypress Car Wash. All rights reserved.</span><a href="#home">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <div class="cursor-water" aria-hidden="true"></div>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".nav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+      navigation.classList.toggle("is-open", !isOpen);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navigation.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      }
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    const cursorWater = document.querySelector(".cursor-water");
+    const supportsPointerTrail = window.matchMedia("(pointer: fine)").matches
+      && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let lastSplashAt = 0;
+    let lastSplashX = 0;
+    let lastSplashY = 0;
+
+    if (supportsPointerTrail) {
+      document.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse") return;
+
+        cursorWater.classList.add("is-visible");
+        cursorWater.style.transform = `translate3d(${event.clientX - 7.5}px, ${event.clientY - 7.5}px, 0) rotate(-45deg)`;
+
+        const now = performance.now();
+        const distance = Math.hypot(event.clientX - lastSplashX, event.clientY - lastSplashY);
+        if (now - lastSplashAt < 75 || distance < 12) return;
+
+        const splash = document.createElement("span");
+        splash.className = "cursor-splash";
+        splash.setAttribute("aria-hidden", "true");
+        splash.style.left = `${event.clientX}px`;
+        splash.style.top = `${event.clientY}px`;
+        document.body.append(splash);
+        window.setTimeout(() => splash.remove(), 700);
+        lastSplashAt = now;
+        lastSplashX = event.clientX;
+        lastSplashY = event.clientY;
+      });
+
+      document.addEventListener("pointerleave", () => cursorWater.classList.remove("is-visible"));
+    }
+  </script>
+</body>
+</html>
